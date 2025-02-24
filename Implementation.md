@@ -1,3 +1,7 @@
+The place where developers discuss the implementation of this project.
+
+# Storing the Scene
+
 ## Requirements
 
 Storing the scene in memory requires much thought, as there are many different things to consider:
