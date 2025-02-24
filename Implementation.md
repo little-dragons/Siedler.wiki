@@ -1,1 +1,0 @@
-The place where developers discuss the implementation of this project.
