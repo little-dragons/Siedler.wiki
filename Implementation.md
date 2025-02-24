@@ -41,6 +41,7 @@ The Render Tree is designed to enable fast rendering. Traversing it is done on t
 ### Updating the Render Tree
 
 Since all components which can do rendering are known (because only those provided by the engine can render), it is enough to listen to any changes of those components on all entities: Adding these components, removing these components, changing these components.
+Additionally, the transform of each entity may have an impact and thus should be respected.
 
 These updates should be packed into a yet unknown format and (probably by a different thread) inserted into the Render Tree.
 
