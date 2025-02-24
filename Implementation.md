@@ -1,5 +1,9 @@
 The place where developers discuss the implementation of this project.
 
+# Capabilities of the engine
+
+The engine is currently not able to implement custom rendering. Rendering can be parameterized but for example no custom shader can be provided.
+
 # Storing the Scene
 
 ## Requirements
@@ -16,7 +20,7 @@ Storing the scene in memory requires much thought, as there are many different t
   - In OpenGL, as rendering happens on a single thread, iterating this graph should have a high density of OpenGL calls
 
 Both updating and rendering cannot be reconciled in an efficient manner. The only suitable solution is to store two different graphs.
-For user-logic, ECS is used, for rendering, a custom Scene Graph is used.
+For user-logic, ECS is used, for rendering, a custom Render Tree is used.
 
 ## ECS
 Generally, the Lini engine works with the well-known concept of the Entity-Component-Systems.
@@ -26,5 +30,25 @@ Components are just data aggregations. Each component may be instantiated multip
 Systems operate on entities and components and can make changes to any data. Each system specifies on which components and entities it operates.
 
 
+### Archetypes
 
-## Scene Graph
+The most decisive design decision for memory layout is how a system can iterate fast and do its updates concurrently. For that, each entity is stored per its archetype where the archetype is the combination of all components it has. A system operates on some select archetypes (for example all archetypes containing the components `Test` and `OtherTest`). Each archetype stores the components its entities have by using a bitfield.
+
+## Render Tree
+
+The Render Tree is designed to enable fast rendering. Traversing it is done on the render thread and is designed in such a way that switching shaders and textures and so forth can be done easily and also other optimizations like instanced rendering can happen efficiently.
+
+### Updating the Render Tree
+
+Since all components which can do rendering are known (because only those provided by the engine can render), it is enough to listen to any changes of those components on all entities: Adding these components, removing these components, changing these components.
+
+These updates should be packed into a yet unknown format and (probably by a different thread) inserted into the Render Tree.
+
+### Layout
+
+The tree can be traversed multiple times during the same frame. Each time, a different program may be bound, and different render tasks are given. Since the developers of this project know only extraordinarily little about a real and efficient rendering pipeline, the traversals and bound programs are:
+- Geometrical pass for shadows
+- Mesh pass with textures
+- Transparency will have to follow eventually?
+
+
