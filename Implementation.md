@@ -32,7 +32,7 @@ Each layer has exactly one active camera. It is stored in the layer as instance 
 
 ## ECS
 
-The ECS is described in [https://github.com/little-dragons/Siedler/wiki/Impl:-ECS](another article).
+The ECS is described in [another article](https://github.com/little-dragons/Siedler/wiki/Impl:-ECS).
 
 
 ## Render Tree
