@@ -1,0 +1,1 @@
+Systems are part of the ECS.
